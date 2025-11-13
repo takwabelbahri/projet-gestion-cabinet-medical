@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Médecin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+
+    <h1 class="text-center text-3xl font-bold text-blue-700 mb-4">Tableau de bord du Médecin</h1>
+    <p class="text-center text-gray-600 mb-5">Bienvenue, {{ user.email }} 👩‍⚕️</p>
+
+    <!-- Statistiques -->
+    <div class="grid grid-cols-3 gap-6 text-center mb-8">
+        <div class="bg-blue-100 p-6 rounded-xl shadow">
+            <h3 class="text-xl font-semibold text-blue-700">Patients</h3>
+            <p class="text-3xl font-bold">{{ totalPatients }}</p>
+        </div>
+        <div class="bg-green-100 p-6 rounded-xl shadow">
+            <h3 class="text-xl font-semibold text-green-700">Rendez-vous</h3>
+            <p class="text-3xl font-bold">{{ totalRendezVous }}</p>
+        </div>
+        <div class="bg-yellow-100 p-6 rounded-xl shadow">
+            <h3 class="text-xl font-semibold text-yellow-700">Consultations</h3>
+            <p class="text-3xl font-bold">{{ totalConsultations }}</p>
+        </div>
+    </div>
+
+    <!-- Gestion des rendez-vous -->
+    <div class="bg-white shadow p-6 rounded-xl mb-8">
+        <h2 class="text-2xl font-semibold text-blue-700 mb-3">Rendez-vous récents</h2>
+        <table class="table-auto w-full text-center border-collapse">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="p-2 border">Patient</th>
+                    <th class="p-2 border">Date</th>
+                    <th class="p-2 border">Heure</th>
+                    <th class="p-2 border">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rdv in rendezVous %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="border p-2">{{ rdv.patient.nom }}</td>
+                        {# Le champ "date" contient à la fois la date et l’heure #}
+                        <td class="border p-2">{{ rdv.date ? rdv.date|date('d/m/Y') : '' }}</td>
+                        <td class="border p-2">{{ rdv.date ? rdv.date|date('H:i') : '' }}</td>
+                        <td class="border p-2">
+                            <a href="{{ path('app_rendez_vous_show', {'id': rdv.id}) }}" class="text-blue-600 hover:underline">
+                                Voir
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center p-3 text-gray-500">Aucun rendez-vous trouvé</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Gestion des consultations -->
+    <div class="bg-white shadow p-6 rounded-xl">
+        <h2 class="text-2xl font-semibold text-blue-700 mb-3">Consultations récentes</h2>
+        <table class="table-auto w-full text-center border-collapse">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="p-2 border">Patient</th>
+                    <th class="p-2 border">Date</th>
+                    <th class="p-2 border">Diagnostic</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for consultation in consultations %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="border p-2">{{ consultation.rendezVous.patient.nom }}</td>
+                        <td class="border p-2">{{ consultation.date ? consultation.date|date('d/m/Y') : '' }}</td>
+                        <td class="border p-2">{{ consultation.diagnostic }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center p-3 text-gray-500">Aucune consultation trouvée</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

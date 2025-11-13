@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Médecin - SantéPlus{% endblock %}
+
+{% block body %}
+
+<!-- 🩺 HEADER -->
+<header style="background:url('https://www.conseil-national.medecin.fr/sites/default/files/styles/page_xl/public/2025-04/adobestock_84405047_3.jpeg.webp?itok=rq43fJfOlg&s') center/cover no-repeat; padding:120px 20px; text-align:center; color:white;">
+  <div style="display:flex; justify-content:center; align-items:center; gap:15px; margin-bottom:20px;">
+    <div style="width:70px; height:70px; border-radius:50%; background:#005DA6; display:flex; justify-content:center; align-items:center; font-weight:700; font-size:2rem;">
+      S+
+    </div>
+    <h1 style="font-size:3rem; font-weight:700; margin:0;">Espace Médecin</h1>
+  </div>
+
+  <p style="font-size:1.4rem; opacity:0.9;">Gestion de votre cabinet médical simplifiée.</p>
+
+  <a href="{{ path('app_rendez_vous_index') }}" style="background:#005DA6; color:white; padding:14px 38px; border-radius:35px; font-weight:600; text-decoration:none; margin-top:25px; display:inline-block;">
+    Voir mes rendez-vous
+  </a>
+</header>
+
+<!-- 📊 STATISTIQUES -->
+<section style="padding:60px 20px; max-width:1000px; margin:auto;">
+  <h2 style="text-align:center; color:#003b7a; font-weight:700; margin-bottom:40px;">Résumé de l'activité</h2>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:25px;">
+    <div style="background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,0.08);">
+      <i class="bi bi-people-fill" style="font-size:42px; color:#005DA6;"></i>
+      <h3 style="margin-top:10px; color:#003b7a; font-weight:700;">Patients</h3>
+      <p style="font-size:1.8rem; font-weight:700;">{{ patients|length }}</p>
+    </div>
+
+    <div style="background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,0.08);">
+      <i class="bi bi-calendar-check" style="font-size:42px; color:#005DA6;"></i>
+      <h3 style="margin-top:10px; color:#003b7a; font-weight:700;">Rendez-vous</h3>
+      <p style="font-size:1.8rem; font-weight:700;">{{ rendezVous|length }}</p>
+    </div>
+
+    <div style="background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,0.08);">
+      <i class="bi bi-journal-medical" style="font-size:42px; color:#005DA6;"></i>
+      <h3 style="margin-top:10px; color:#003b7a; font-weight:700;">Consultations</h3>
+      <p style="font-size:1.8rem; font-weight:700;">{{ consultations|length }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⚡ ACCÈS RAPIDE -->
+<section style="padding:60px 20px; max-width:1000px; margin:auto;">
+  <h2 style="text-align:center; font-weight:700; color:#003b7a; margin-bottom:35px;">Accès rapide</h2>
+
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:25px;">
+    <a href="{{ path('app_patient_index') }}" class="btn btn-primary" style="padding:14px 28px; border-radius:8px; background:#005DA6; border:none;">
+      Voir les Patients
+    </a>
+
+    <a href="{{ path('app_rendez_vous_index') }}" class="btn btn-primary" style="padding:14px 28px; border-radius:8px; background:#005DA6; border:none;">
+      Gérer les Rendez-vous
+    </a>
+
+    <a href="{{ path('app_consultation_index') }}" class="btn btn-primary" style="padding:14px 28px; border-radius:8px; background:#005DA6; border:none;">
+      Dossiers de Consultation
+    </a>
+  </div>
+</section>
+
+<!-- 💡 INFOS -->
+<section style="padding:70px 20px; max-width:950px; margin:auto; text-align:center; color:#333;">
+  <h2 style="color:#003b7a; font-weight:700; margin-bottom:15px;">
+    Votre espace médical en toute sérénité
+  </h2>
+
+  <p style="line-height:1.7; font-size:1.08rem;">
+    Cet espace vous permet de suivre votre activité au quotidien : organisation du planning, suivi des patients,
+    gestion des consultations et tenue du dossier médical. Conçu pour s’adapter à votre rythme,
+    <strong>SantéPlus</strong> vous accompagne dans la fluidité de votre pratique et la qualité de votre prise en charge.
+  </p>
+
+  <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:35px; margin-top:40px;">
+    <div style="max-width:260px; text-align:center;">
+      <i class="bi bi-shield-check" style="font-size:42px; color:#005DA6;"></i>
+      <h4 style="margin-top:10px; color:#003b7a; font-weight:600;">Confidentialité garantie</h4>
+      <p style="font-size:0.96rem; opacity:0.9;">
+        Toutes les données sont sécurisées et protégées conformément aux normes médicales.
+      </p>
+    </div>
+
+    <div style="max-width:260px; text-align:center;">
+      <i class="bi bi-clock-history" style="font-size:42px; color:#005DA6;"></i>
+      <h4 style="margin-top:10px; color:#003b7a; font-weight:600;">Gain de temps</h4>
+      <p style="font-size:0.96rem; opacity:0.9;">
+        Accédez rapidement aux informations essentielles pour optimiser votre journée.
+      </p>
+    </div>
+
+    <div style="max-width:260px; text-align:center;">
+      <i class="bi bi-heart-pulse" style="font-size:42px; color:#005DA6;"></i>
+      <h4 style="margin-top:10px; color:#003b7a; font-weight:600;">Suivi optimal</h4>
+      <p style="font-size:0.96rem; opacity:0.9;">
+        Consultez l’historique médical de vos patients en quelques clics.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

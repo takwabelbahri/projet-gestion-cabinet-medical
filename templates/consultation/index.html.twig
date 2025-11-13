@@ -1,0 +1,53 @@
+{# templates/consultation/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Consultations{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">📋 Consultations</h1>
+        <p class="lead text-muted">Toutes les consultations enregistrées</p>
+        <a href="{{ path('app_consultation_new') }}" class="btn btn-primary">Ajouter une consultation</a>
+    </div>
+
+    <!-- TABLE -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Médecin</th>
+                <th>Date et heure</th>
+                <th>Diagnostic</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for consultation in consultations %}
+            {% set rv = consultation.rendezVous %}
+            <tr>
+                <td>{{ rv.patient.nom }} {{ rv.patient.prenom }}</td>
+                <td>{{ rv.medecin.nom }} {{ rv.medecin.prenom }}</td>
+                <td>{{ consultation.date ? consultation.date|date('d/m/Y H:i') : '—' }}</td>
+                <td>{{ consultation.diagnostic ?: '—' }}</td>
+                <td>
+                    <a href="{{ path('app_consultation_show', {'id': consultation.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                    <a href="{{ path('app_consultation_edit', {'id': consultation.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                    <form method="post" action="{{ path('app_consultation_delete', {'id': consultation.id}) }}" style="display:inline-block;" onsubmit="return confirm('Voulez-vous vraiment supprimer cette consultation ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ consultation.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center">Aucune consultation enregistrée</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

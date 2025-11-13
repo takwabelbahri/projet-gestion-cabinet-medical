@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+<h1 style="color:#005DA6; font-weight:700; margin-bottom:25px;">Tableau de bord</h1>
+
+<p style="font-size:1.2rem;">
+    Bienvenue Docteur, vous pouvez gérer votre cabinet :
+</p>
+
+<ul style="margin-top:25px; font-size:1.15rem;">
+    <li><a href="{{ path('app_patient_index') }}" style="color:#005DA6; font-weight:600;">Voir les patients</a></li>
+    <li><a href="{{ path('app_consultation_index') }}" style="color:#005DA6; font-weight:600;">Voir les consultations</a></li>
+</ul>
+{% endblock %}

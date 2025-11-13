@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rendez-vous - Agenda{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <!-- FullCalendar CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+
+<div class="container py-4">
+
+    <h1 class="text-center text-primary fw-bold mb-4">
+        📅 Agenda des Rendez-vous
+    </h1>
+
+    <div id="calendar" style="background:white; padding:15px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);"></div>
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_rendez_vous_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Ajouter un rendez-vous
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <!-- FullCalendar JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'fr',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                events: [
+                    {% for r in rendezVous %}
+                    {
+                        title: '{{ r.patient.nom }} {{ r.patient.prenom }}',
+                        start: '{{ r.date|date("Y-m-d\\TH:i") }}',
+                        url: '{{ path("app_rendez_vous_show", {"id": r.id}) }}'
+                    },
+                    {% endfor %}
+                ]
+            });
+
+            calendar.render();
+        });
+    </script>
+{% endblock %}
+

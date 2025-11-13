@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un nouveau patient{% endblock %}
+
+{% block body %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow p-4" style="width: 100%; max-width: 500px; border-radius: 15px; border: none;">
+        <div class="card-header text-center" style="background-color: #4a90e2; color: white; border-radius: 10px 10px 0 0;">
+            <h2 class="mb-0">Nouveau Patient</h2>
+        </div>
+        <div class="card-body">
+            {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {{ form_label(field, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                        {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(field) }}
+                    </div>
+                {% endfor %}
+                <button class="btn w-100 py-2 mt-2" style="border-radius: 8px; background-color: #4a90e2; color: white; border: none;">
+                    Enregistrer
+                </button>
+            {{ form_end(form) }}
+        </div>
+        <div class="card-footer text-center" style="background: none; border-top: none;">
+            <a href="{{ path('app_patient_index') }}" class="text-decoration-none text-secondary">← Retour à la liste</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

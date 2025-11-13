@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Ordonnances{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1 class="mb-4 text-center">📋 Liste des Ordonnances</h1>
+
+    <div class="text-center mb-3">
+        <a href="{{ path('app_ordonnance_new') }}" class="btn btn-primary">➕ Ajouter une Ordonnance</a>
+    </div>
+
+    {% if ordonnances is empty %}
+        <p class="text-center text-muted">Aucune ordonnance enregistrée pour le moment.</p>
+    {% else %}
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Consultation</th>
+                    <th>Médicaments</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for ordonnance in ordonnances %}
+                <tr>
+                    <td>{{ ordonnance.id }}</td>
+                    <td>{{ ordonnance.date|date('d/m/Y') }}</td>
+                    <td>{{ ordonnance.consultation.id }}</td>
+                    <td>
+                        {% for med in ordonnance.medicaments %}
+                            {{ med.nom }}{% if not loop.last %}, {% endif %}
+                        {% else %}
+                            Aucun
+                        {% endfor %}
+                    </td>
+                    <td>
+                        <a href="{{ path('app_ordonnance_show', {'id': ordonnance.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

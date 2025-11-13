@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Patient{% endblock %}
+
+{% block body %}
+    <h1>Modifier Patient</h1>
+
+    {# On inclut le formulaire _form.html.twig #}
+    {{ include('patient/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <a href="{{ path('app_patient_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+
+    {# Formulaire de suppression, si tu veux garder la possibilité de supprimer ce patient #}
+    {{ include('patient/_delete_form.html.twig') }}
+{% endblock %}

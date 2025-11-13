@@ -1,0 +1,69 @@
+{# templates/consultation/show.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Consultation n°{{ consultation.id }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <!-- En-tête consultation -->
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <h1 class="h3">Consultation n°{{ consultation.id }}</h1>
+            <p class="text-muted mb-0">
+                Patient :
+                <strong>{{ consultation.rendezVous.patient.nom }} {{ consultation.rendezVous.patient.prenom }}</strong><br>
+                Médecin :
+                <strong>{{ consultation.rendezVous.medecin.nom }} {{ consultation.rendezVous.medecin.prenom }}</strong><br>
+                Date :
+                <strong>{{ consultation.date ? consultation.date|date('d/m/Y H:i') : '—' }}</strong>
+            </p>
+        </div>
+
+        <div>
+            <a href="{{ path('app_consultation_edit', {'id': consultation.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+            <a href="{{ path('app_consultation_index') }}" class="btn btn-secondary btn-sm">⬅ Retour</a>
+        </div>
+    </div>
+
+    <!-- Diagnostic -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Diagnostic</h4>
+        <p>{{ consultation.diagnostic ?: 'Aucun diagnostic enregistré.' }}</p>
+    </div>
+
+    <!-- Ordonnances -->
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Ordonnances</h4>
+
+        <a href="{{ path('app_ordonnance_new', {'consultation': consultation.id}) }}" class="btn btn-primary btn-sm mb-3">
+            ➕ Ajouter une ordonnance
+        </a>
+
+        {% if ordonnances is not empty %}
+            <ul class="list-unstyled">
+                {% for ordonnance in ordonnances %}
+                    <li class="mb-3 p-3 border rounded">
+                        <strong>Date : </strong>{{ ordonnance.date ? ordonnance.date|date('d/m/Y') : '—' }}<br>
+                        <strong>Contenu : </strong>{{ ordonnance.contenu ?: '—' }}<br>
+                        <strong>Médicaments :</strong>
+                        {% if ordonnance.medicaments is not empty %}
+                            <ul>
+                                {% for med in ordonnance.medicaments %}
+                                    <li>{{ med.nom }} - {{ med.dose }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            Aucun médicament associé.
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Aucune ordonnance associée à cette consultation.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
