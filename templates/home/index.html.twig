@@ -25,18 +25,21 @@
   <h2 style="text-align:center; color:#003b7a; font-weight:700; margin-bottom:40px;">Résumé de l'activité</h2>
 
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:25px;">
+    <!-- Patients -->
     <div style="background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,0.08);">
       <i class="bi bi-people-fill" style="font-size:42px; color:#005DA6;"></i>
       <h3 style="margin-top:10px; color:#003b7a; font-weight:700;">Patients</h3>
       <p style="font-size:1.8rem; font-weight:700;">{{ patients|length }}</p>
     </div>
 
+    <!-- Rendez-vous -->
     <div style="background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,0.08);">
       <i class="bi bi-calendar-check" style="font-size:42px; color:#005DA6;"></i>
       <h3 style="margin-top:10px; color:#003b7a; font-weight:700;">Rendez-vous</h3>
       <p style="font-size:1.8rem; font-weight:700;">{{ rendezVous|length }}</p>
     </div>
 
+    <!-- Consultations -->
     <div style="background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,0.08);">
       <i class="bi bi-journal-medical" style="font-size:42px; color:#005DA6;"></i>
       <h3 style="margin-top:10px; color:#003b7a; font-weight:700;">Consultations</h3>
@@ -60,6 +63,10 @@
 
     <a href="{{ path('app_consultation_index') }}" class="btn btn-primary" style="padding:14px 28px; border-radius:8px; background:#005DA6; border:none;">
       Dossiers de Consultation
+    </a>
+
+    <a href="{{ path('app_ordonnance_index') }}" class="btn btn-primary" style="padding:14px 28px; border-radius:8px; background:#005DA6; border:none;">
+      Gérer les Ordonnances
     </a>
   </div>
 </section>
@@ -98,6 +105,14 @@
       <h4 style="margin-top:10px; color:#003b7a; font-weight:600;">Suivi optimal</h4>
       <p style="font-size:0.96rem; opacity:0.9;">
         Consultez l’historique médical de vos patients en quelques clics.
+      </p>
+    </div>
+
+    <div style="max-width:260px; text-align:center;">
+      <i class="bi bi-bar-chart-line" style="font-size:42px; color:#005DA6;"></i>
+      <h4 style="margin-top:10px; color:#003b7a; font-weight:600;">Analyse des rendez-vous</h4>
+      <p style="font-size:0.96rem; opacity:0.9;">
+        Suivez les tendances et statistiques de vos rendez-vous pour améliorer l’organisation.
       </p>
     </div>
   </div>

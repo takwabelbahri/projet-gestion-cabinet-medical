@@ -6,23 +6,41 @@
     {{ parent() }}
     <!-- FullCalendar CDN -->
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <style>
+        /* Harmonisation du calendrier avec le site */
+        #calendar {
+            background: white;
+            padding: 20px;
+            border-radius: 1rem; /* arrondi comme table-card */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Bouton Ajouter */
+        .btn-success {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3);
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
 
-<div class="container py-4">
+<div class="container my-5">
 
-    <h1 class="text-center text-primary fw-bold mb-4">
-        📅 Agenda des Rendez-vous
-    </h1>
-
-    <div id="calendar" style="background:white; padding:15px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);"></div>
-
-    <div class="text-center mt-4">
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">Agenda des Rendez-vous</h1>
+        <p class="lead text-muted">Tous les rendez-vous enregistrés</p>
         <a href="{{ path('app_rendez_vous_new') }}" class="btn btn-success">
             <i class="bi bi-plus-circle"></i> Ajouter un rendez-vous
         </a>
     </div>
+
+    <!-- CALENDAR -->
+    <div id="calendar" class="shadow-sm rounded-xl p-4"></div>
 
 </div>
 
@@ -60,4 +78,3 @@
         });
     </script>
 {% endblock %}
-

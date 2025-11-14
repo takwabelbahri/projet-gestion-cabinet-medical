@@ -17,23 +17,45 @@ class MedecinDashboardController extends AbstractController
         RendezVousRepository $rendezVousRepository,
         ConsultationRepository $consultationRepository
     ): Response {
-        // Vérifie que l'utilisateur est connecté
         $user = $this->getUser();
         if (!$user) {
             return $this->redirectToRoute('app_login');
         }
 
-        // Récupère les données nécessaires
+        // Données générales
         $patients = $patientRepository->findAll();
         $rendezVous = $rendezVousRepository->findAll();
         $consultations = $consultationRepository->findAll();
 
-        // Statistiques
         $totalPatients = count($patients);
         $totalRendezVous = count($rendezVous);
         $totalConsultations = count($consultations);
 
-        // On rend le bon template (dossier renommé "medecin_dashboard")
+        // ========================
+        // Statistiques RDV par mois (année en cours)
+        // ========================
+        $currentYear = (int) date('Y');
+        $rdvStats = [
+            'labels' => [], // Mois
+            'data' => []    // Nombre de RDV
+        ];
+
+        for ($month = 1; $month <= 12; $month++) {
+            $rdvStats['labels'][] = date('F', mktime(0, 0, 0, $month, 1)); // Nom du mois
+            $startOfMonth = new \DateTime("$currentYear-$month-01 00:00:00");
+            $endOfMonth = (clone $startOfMonth)->modify('last day of this month')->setTime(23, 59, 59);
+
+            $count = $rendezVousRepository->createQueryBuilder('r')
+                ->select('count(r.id)')
+                ->where('r.date BETWEEN :start AND :end')
+                ->setParameter('start', $startOfMonth)
+                ->setParameter('end', $endOfMonth)
+                ->getQuery()
+                ->getSingleScalarResult();
+
+            $rdvStats['data'][] = (int) $count;
+        }
+
         return $this->render('medecin_dashboard/index.html.twig', [
             'user' => $user,
             'totalPatients' => $totalPatients,
@@ -41,6 +63,7 @@ class MedecinDashboardController extends AbstractController
             'totalConsultations' => $totalConsultations,
             'rendezVous' => $rendezVous,
             'consultations' => $consultations,
+            'rdvStats' => $rdvStats
         ]);
     }
 }

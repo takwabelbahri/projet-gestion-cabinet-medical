@@ -1,33 +1,39 @@
+{# templates/ordonnance/index.html.twig #}
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Liste des Ordonnances{% endblock %}
 
 {% block body %}
 <div class="container my-5">
-    <h1 class="mb-4 text-center">📋 Liste des Ordonnances</h1>
 
-    <div class="text-center mb-3">
-        <a href="{{ path('app_ordonnance_new') }}" class="btn btn-primary">➕ Ajouter une Ordonnance</a>
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">📋 Ordonnances</h1>
+        <p class="lead text-muted">Toutes les ordonnances enregistrées</p>
+        {# Bouton vert pour ajouter une ordonnance #}
+        <a href="{{ path('app_ordonnance_new') }}" class="btn btn-success">➕ Ajouter une Ordonnance</a>
     </div>
 
     {% if ordonnances is empty %}
         <p class="text-center text-muted">Aucune ordonnance enregistrée pour le moment.</p>
     {% else %}
-        <table class="table table-bordered table-striped">
-            <thead class="table-light">
+        <!-- TABLE -->
+        <table class="table table-striped">
+            <thead>
                 <tr>
                     <th>ID</th>
                     <th>Date</th>
                     <th>Consultation</th>
                     <th>Médicaments</th>
-                    <th>Action</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
             {% for ordonnance in ordonnances %}
                 <tr>
                     <td>{{ ordonnance.id }}</td>
-                    <td>{{ ordonnance.date|date('d/m/Y') }}</td>
+                    <td>{{ ordonnance.date ? ordonnance.date|date('d/m/Y') : '—' }}</td>
                     <td>{{ ordonnance.consultation.id }}</td>
                     <td>
                         {% for med in ordonnance.medicaments %}
@@ -37,12 +43,13 @@
                         {% endfor %}
                     </td>
                     <td>
-                        <a href="{{ path('app_ordonnance_show', {'id': ordonnance.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                        <a href="{{ path('app_ordonnance_show', {'id': ordonnance.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
                     </td>
                 </tr>
             {% endfor %}
             </tbody>
         </table>
     {% endif %}
+
 </div>
 {% endblock %}
